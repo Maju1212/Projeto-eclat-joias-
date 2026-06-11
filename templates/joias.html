@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Joias</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+<h1>Catálogo de Joias</h1>
+<a href="/dashboard" class="btn-voltar">
+    ← Voltar ao Dashboard
+</a>
+<div class="produtos-grid">
+
+{% for joia in joias %}
+
+<div class="produto-card">
+
+    <h3>{{ joia.nome }}</h3>
+
+    <p>
+        Categoria:
+        {{ joia.categoria }}
+    </p>
+
+    <p>
+        Preço:
+        R$ {{ joia.preco }}
+    </p>
+
+    <p>
+        Estoque:
+        {{ joia.quantidade }}
+    </p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

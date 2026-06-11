@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Histórico</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+<h1>Histórico de Vendas</h1>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Cliente</th>
+    <th>Data</th>
+    <th>Total</th>
+</tr>
+
+{% for venda in vendas %}
+
+<tr>
+
+    <td>{{ venda.id_venda }}</td>
+    <td>{{ venda.id_cliente }}</td>
+    <td>{{ venda.data_venda }}</td>
+    <td>R$ {{ venda.valor_total }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

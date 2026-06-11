@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+<nav>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/joias">Joias</a>
+    <a href="/produtos">Produtos</a>
+    <a href="/clientes">Clientes</a>
+    <a href="/vendas">Vendas</a>
+    <a href="/estoque">Estoque</a>
+    <a href="/cadastro">Usuários</a>
+    <a href="/logout">Sair</a>
+</nav>
+
+<h1>Painel Administrativo</h1>
+
+<div class="cards">
+
+    <div class="card">
+        <h2>Total Faturamento</h2>
+        <p>R$ {{ "%.2f"|format(faturamento) }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Itens Vendidos</h2>
+        <p>R$ {{ "%.2f"|format(quantidade_itens) }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Total em Estoque</h2>
+        <p>R$ {{ "%.2f"|format(total_estoque) }}</p>
+    </div>
+
+</div>
+
+<h2 style="margin-top:30px;">Produtos com Estoque Baixo</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Produto</th>
+            <th>Categoria</th>
+            <th>Preço</th>
+            <th>Quantidade</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for produto in produtos_baixo %}
+        <tr>
+            <td>{{ produto.id_joia }}</td>
+            <td>{{ produto.nome }}</td>
+            <td>{{ produto.categoria }}</td>
+            <td>R$ {{ produto.preco }}</td>
+            <td>{{ produto.quantidade }}</td>
+        </tr>
+        {% endfor %}
+
+        {% if not produtos_baixo %}
+        <tr>
+            <td colspan="5">
+                Nenhum produto com estoque abaixo de 20 unidades.
+            </td>
+        </tr>
+        {% endif %}
+    </tbody>
+</table>
+
+</body>
+</html>

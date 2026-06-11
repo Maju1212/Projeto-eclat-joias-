@@ -1,0 +1,303 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Montserrat', sans-serif;
+}
+
+body{
+    background:#f7f0ff;
+    color:#333;
+    padding:20px;
+}
+
+/* LOGIN */
+
+.login-container{
+    width:400px;
+    margin:100px auto;
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+.login-container h1{
+    text-align:center;
+    color:#7b2cbf;
+    margin-bottom:30px;
+}
+
+.login-container input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #d8b4fe;
+    border-radius:8px;
+}
+
+.login-container button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#7b2cbf;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.login-container button:hover{
+    background:#5a189a;
+}
+
+/* MENU */
+
+nav{
+    background:#7b2cbf;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:30px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-right:20px;
+    font-weight:600;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#e0aaff;
+}
+
+/* TITULOS */
+
+h1{
+    color:#7b2cbf;
+    margin-bottom:25px;
+}
+
+/* CARDS DASHBOARD */
+
+.cards{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    min-width:250px;
+    box-shadow:0 3px 12px rgba(0,0,0,.1);
+}
+
+.card h2{
+    color:#7b2cbf;
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* FORMULÁRIOS */
+
+form{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+    margin-bottom:30px;
+}
+
+form input,
+form select{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:1px solid #d8b4fe;
+    border-radius:8px;
+    outline:none;
+}
+
+form input:focus,
+form select:focus{
+    border-color:#7b2cbf;
+}
+
+form button{
+    background:#7b2cbf;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+form button:hover{
+    background:#5a189a;
+}
+
+/* TABELAS */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 3px 12px rgba(0,0,0,.08);
+}
+
+table th{
+    background:#7b2cbf;
+    color:white;
+    padding:18px 20px;
+    font-weight:600;
+}
+
+/* ID, PREÇO, QTD E AÇÕES CENTRALIZADOS */
+table th:nth-child(1),
+table th:nth-child(4),
+table th:nth-child(5),
+table th:nth-child(6),
+table td:nth-child(1),
+table td:nth-child(4),
+table td:nth-child(5),
+table td:nth-child(6){
+    text-align:center;
+}
+
+/* NOME E CATEGORIA ALINHADOS À ESQUERDA */
+table th:nth-child(2),
+table th:nth-child(3),
+table td:nth-child(2),
+table td:nth-child(3){
+    text-align:left;
+}
+
+table td{
+    padding:18px 20px;
+    border-bottom:1px solid #eee;
+    vertical-align:middle;
+}
+
+table tr:hover{
+    background:#f4e8ff;
+}
+
+/* COLUNA DE AÇÕES */
+
+table td:last-child{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+}
+
+/* BOTÕES DE AÇÃO */
+
+table a{
+    text-decoration:none;
+    padding:10px 16px;
+    border-radius:6px;
+    color:white;
+    display:inline-block;
+    font-weight:500;
+    transition:.3s;
+}
+
+table a:first-child{
+    background:#9d4edd;
+}
+
+table a:first-child:hover{
+    background:#7b2cbf;
+}
+
+table a:last-child{
+    background:#c9184a;
+}
+
+table a:last-child:hover{
+    background:#a4133c;
+}
+
+/* CATÁLOGO DE JOIAS */
+
+.produtos-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:15px;
+}
+
+.produto-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.produto-card:hover{
+    transform:translateY(-5px);
+}
+
+.produto-card h3{
+    color:#7b2cbf;
+    margin-bottom:10px;
+}
+
+.produto-card p{
+    margin-bottom:8px;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:768px){
+
+    .cards{
+        flex-direction:column;
+    }
+
+    .login-container{
+        width:95%;
+    }
+
+    table{
+        font-size:14px;
+    }
+
+    table th,
+    table td{
+        padding:12px 10px;
+    }
+
+    table td:last-child{
+        flex-direction:column;
+    }
+    .btn-voltar{
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    background-color: #3B5998;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn-voltar:hover{
+    background-color: #355088;
+}
+}

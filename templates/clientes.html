@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clientes</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+<h1>Cadastro de Clientes</h1>
+<a href="/dashboard" class="btn-voltar">
+    ← Voltar ao Dashboard
+</a>
+
+<form action="/clientes/adicionar" method="POST">
+
+    <input type="text"
+           name="nome"
+           placeholder="Nome"
+           required>
+
+    <input type="text"
+           name="telefone"
+           placeholder="Telefone"
+           required>
+
+    <input type="email"
+           name="email"
+           placeholder="Email"
+           required>
+
+    <button type="submit">
+        Salvar
+    </button>
+
+</form>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Nome</th>
+    <th>Telefone</th>
+    <th>Email</th>
+</tr>
+
+{% for cliente in clientes %}
+
+<tr>
+
+    <td>{{ cliente.id_cliente }}</td>
+    <td>{{ cliente.nome }}</td>
+    <td>{{ cliente.telefone }}</td>
+    <td>{{ cliente.email }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

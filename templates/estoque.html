@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Estoque</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+<h1>Controle de Estoque</h1>
+<a href="/dashboard" class="btn-voltar">
+    ← Voltar ao Dashboard
+</a>
+<table>
+
+<tr>
+    <th>Produto</th>
+    <th>Quantidade</th>
+</tr>
+
+{% for produto in produtos %}
+
+<tr>
+
+    <td>{{ produto.nome }}</td>
+
+    <td>
+
+        {{ produto.quantidade }}
+
+        {% if produto.quantidade <= 5 %}
+            ⚠ Estoque Baixo
+        {% endif %}
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

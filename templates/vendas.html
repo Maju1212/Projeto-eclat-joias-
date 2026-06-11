@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Nova Venda</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Nova Venda</h1>
+<a href="/dashboard" class="btn-voltar">
+    ← Voltar ao Dashboard
+</a>
+<form action="/registrar_venda" method="POST">
+
+    <select name="id_cliente" required>
+        <option value="">Selecione o Cliente</option>
+
+        {% for cliente in clientes %}
+        <option value="{{ cliente.id_cliente }}">
+            {{ cliente.nome }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <select id="produto" name="produto" required>
+        <option value="">Selecione o Produto</option>
+
+        {% for produto in produtos %}
+        <option
+            value="{{ produto.nome }}"
+            data-preco="{{ produto.preco }}">
+            {{ produto.nome }} - R$ {{ produto.preco }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <input
+        type="number"
+        id="quantidade"
+        name="quantidade_itens"
+        placeholder="Quantidade"
+        min="1"
+        required>
+
+    <input
+        type="date"
+        name="data"
+        required>
+
+    <input
+        type="text"
+        id="valor_total"
+        name="valor_pedido"
+        placeholder="Valor Total"
+        readonly>
+
+    <button type="submit">
+        Registrar Venda
+    </button>
+
+</form>
+
+<script>
+const produto = document.getElementById('produto');
+const quantidade = document.getElementById('quantidade');
+const valorTotal = document.getElementById('valor_total');
+
+function calcularTotal() {
+
+    const opcao = produto.options[produto.selectedIndex];
+
+    const preco = parseFloat(opcao.dataset.preco || 0);
+
+    const qtd = parseInt(quantidade.value || 0);
+
+    const total = preco * qtd;
+
+    valorTotal.value = total.toFixed(2);
+}
+
+produto.addEventListener('change', calcularTotal);
+quantidade.addEventListener('input', calcularTotal);
+</script>
+
+</body>
+</html>
